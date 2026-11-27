@@ -141,7 +141,7 @@ void updateBlink() {
 void connectWifi() {
   Serial.printf("[WiFi] Connecting to \"%s\"", WIFI_SSID);
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);  // Kênh 6 của Wokwi-GUEST giúp kết nối tức thì
 
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED && (millis() - start) < WIFI_TIMEOUT_MS) {
