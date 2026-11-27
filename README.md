@@ -31,7 +31,7 @@ flowchart LR
 ├── docs/
 │   └── slides/
 │       └── esp32-74hc595-mqtt.html     # Bộ slide bài giảng HTML tương tác
-├── diagram.json                        # Sơ đồ mạch Wokwi (ESP32 + 2×74HC595 + 16×220Ω + 16 LED)
+├── diagram.json                        # Sơ đồ mạch Wokwi (ESP32 + 2×74HC595 + 16 LED)
 ├── wokwi.toml                          # Cấu hình Wokwi trỏ tới firmware.bin & firmware.elf
 ├── platformio.ini                      # Cấu hình build PlatformIO & thư viện phụ thuộc
 ├── requirements.txt                    # Thư viện Python cho script kiểm thử MQTT
@@ -76,11 +76,11 @@ Sơ đồ trong `diagram.json` tuân thủ đúng định nghĩa chân của lin
 | `sr1:Q7S` | `sr2:DS` | Xanh dương (`blue`) | Nối tầng (Daisy-chain) đẩy bit 8..15 sang chip 2 |
 | `esp32:3V3` | `sr1:VCC`, `sr1:MR`, `sr2:VCC`, `sr2:MR` | Đỏ (`red`) | Cấp nguồn 3.3V & giữ chân `MR` ( Master Reset) ở mức cao |
 | `esp32:GND.1` | `sr1:GND`, `sr1:OE`, `sr2:GND`, `sr2:OE` | Đen (`black`) | Mass chung & kéo `OE` (Output Enable, tích cực mức thấp) xuống GND |
-| `sr1:Q0` … `sr1:Q7` | `r0:1` … `r7:1` (`220 Ω`) → `led0:A` … `led7:A` | Xanh lá (`green`) | 8 kênh đầu (`ledIndex` `0..7` / `bit 0..7`) |
-| `sr2:Q0` … `sr2:Q7` | `r8:1` … `r15:1` (`220 Ω`) → `led8:A` … `led15:A` | Xanh dương (`blue`) | 8 kênh sau (`ledIndex` `8..15` / `bit 8..15`) |
+| `sr1:Q0` … `sr1:Q7` | `led0:A` … `led7:A` *(mạch thật nối tiếp trở `220 Ω`)* | Xanh lá (`green`) | 8 kênh đầu (`ledIndex` `0..7` / `bit 0..7`) |
+| `sr2:Q0` … `sr2:Q7` | `led8:A` … `led15:A` *(mạch thật nối tiếp trở `220 Ω`)* | Xanh dương (`blue`) | 8 kênh sau (`ledIndex` `8..15` / `bit 8..15`) |
 | `led0:C` … `led15:C` | `esp32:GND.1` / `esp32:GND.2` | Đen (`black`) | Cathode của 16 LED về Mass chung |
 
-> **Lưu ý khi ghép tải Relay thực tế:** Không nối trực tiếp chân `Q0..Q7` vào cuộn hút relay. Cần dùng module relay có optocoupler/transistor đệm và cấp nguồn `5V` (`JD-VCC`) riêng cho cuộn relay, nối chung `GND` với ESP32.
+> **Lưu ý Wokwi vs Mạch thực tế:** Trên Wokwi Simulator, các chân `Q0..Q7` nối thẳng vào Anode LED để đảm bảo độ sáng hiển thị rõ trên mọi màu LED ở mức áp `3.3V`. Khi lắp trên breadboard thật, **bắt buộc mắc nối tiếp điện trở hạn dòng `220–330 Ω`** cho mỗi LED. Với tải Relay thực tế, không nối trực tiếp chân `Q0..Q7` vào cuộn hút relay mà phải qua module relay cách ly optocoupler/transistor đệm dùng nguồn `5V` (`JD-VCC`) riêng và nối chung `GND` với ESP32.
 
 ---
 

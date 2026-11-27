@@ -255,8 +255,8 @@
         <tr><td>SR1 <b>Q7S</b></td><td>SR2 <b>DS</b></td><td class="c-chain">Daisy-chain (bắt buộc cho 16 LED)</td></tr>
         <tr><td>ESP32 <b>3V3</b></td><td>SR1/SR2 <b>VCC</b>, <b>MR</b></td><td class="c-vcc">Nguồn + không clear</td></tr>
         <tr><td>ESP32 <b>GND.1 / GND.2</b></td><td>SR1/SR2 <b>GND</b>, <b>OE</b></td><td class="c-gnd">Mass + luôn enable output</td></tr>
-        <tr><td>SR1 <b>Q0…Q7</b></td><td>R0…R7 (220Ω) → LED0…LED7 <b>A</b></td><td>bit 0…7 của mask</td></tr>
-        <tr><td>SR2 <b>Q0…Q7</b></td><td>R8…R15 (220Ω) → LED8…LED15 <b>A</b></td><td>bit 8…15 của mask</td></tr>
+        <tr><td>SR1 <b>Q0…Q7</b></td><td>LED0…LED7 <b>A</b> (mạch thật qua R 220Ω)</td><td>bit 0…7 của mask</td></tr>
+        <tr><td>SR2 <b>Q0…Q7</b></td><td>LED8…LED15 <b>A</b> (mạch thật qua R 220Ω)</td><td>bit 8…15 của mask</td></tr>
         <tr><td>LED0…15 <b>C</b> (cathode)</td><td>ESP32 <b>GND.1 / GND.2</b></td><td>Mass chung cho toàn bộ LED</td></tr>
       </tbody>
     </table>
